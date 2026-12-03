@@ -1,0 +1,15 @@
+# private
+note.md
+MEMORY.md
+
+# compiled binaries (GitHub rejects files >100 MB; ship via Releases)
+*.exe
+dist/*.exe
+
+# local runtime
+*.sqlite
+*.pid
+*.log
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,816 @@
+[
+  {
+    "index": 0,
+    "name": "Vt",
+    "file": "000-Vt.js",
+    "bytes": 3412,
+    "hints": [
+      "update(2)",
+      "share(1)",
+      "admin(1)"
+    ]
+  },
+  {
+    "index": 1,
+    "name": "Ss",
+    "file": "001-Ss.js",
+    "bytes": 9182,
+    "hints": [
+      "share(20)",
+      "quota(11)",
+      "update(11)"
+    ]
+  },
+  {
+    "index": 2,
+    "name": "ct",
+    "file": "002-ct.js",
+    "bytes": 29502,
+    "hints": [
+      "sqlite(1)"
+    ]
+  },
+  {
+    "index": 3,
+    "name": "Zt",
+    "file": "003-Zt.js",
+    "bytes": 39300,
+    "hints": []
+  },
+  {
+    "index": 4,
+    "name": "Et",
+    "file": "004-Et.js",
+    "bytes": 5273,
+    "hints": [
+      "worker(4)",
+      "toolCall(4)",
+      "trim(1)"
+    ]
+  },
+  {
+    "index": 5,
+    "name": "ze",
+    "file": "005-ze.js",
+    "bytes": 12878,
+    "hints": [
+      "upstream(1)"
+    ]
+  },
+  {
+    "index": 6,
+    "name": "dn",
+    "file": "006-dn.js",
+    "bytes": 696,
+    "hints": [
+      "policy(3)"
+    ]
+  },
+  {
+    "index": 7,
+    "name": "Bl",
+    "file": "007-Bl.js",
+    "bytes": 596,
+    "hints": []
+  },
+  {
+    "index": 8,
+    "name": "Vi",
+    "file": "008-Vi.js",
+    "bytes": 16108,
+    "hints": [
+      "trim(26)",
+      "toolCall(8)",
+      "update(5)"
+    ]
+  },
+  {
+    "index": 9,
+    "name": "Dr",
+    "file": "009-Dr.js",
+    "bytes": 11584,
+    "hints": [
+      "update(38)",
+      "account(14)",
+      "pool(7)"
+    ]
+  },
+  {
+    "index": 10,
+    "name": "kt",
+    "file": "010-kt.js",
+    "bytes": 2530,
+    "hints": [
+      "trim(1)"
+    ]
+  },
+  {
+    "index": 11,
+    "name": "Ms",
+    "file": "011-Ms.js",
+    "bytes": 2855,
+    "hints": [
+      "toolCall(4)",
+      "compaction(1)"
+    ]
+  },
+  {
+    "index": 12,
+    "name": "Zl",
+    "file": "012-Zl.js",
+    "bytes": 109,
+    "hints": []
+  },
+  {
+    "index": 13,
+    "name": "qd",
+    "file": "013-qd.js",
+    "bytes": 843664,
+    "hints": [
+      "toolCall(267)",
+      "update(240)",
+      "service(158)"
+    ]
+  },
+  {
+    "index": 14,
+    "name": "Jo",
+    "file": "014-Jo.js",
+    "bytes": 2263,
+    "hints": [
+      "upstream(5)",
+      "route(4)",
+      "trim(3)"
+    ]
+  },
+  {
+    "index": 15,
+    "name": "aa",
+    "file": "015-aa.js",
+    "bytes": 5675,
+    "hints": [
+      "account(2)",
+      "oauth(2)",
+      "login(2)"
+    ]
+  },
+  {
+    "index": 16,
+    "name": "Ls",
+    "file": "016-Ls.js",
+    "bytes": 17997,
+    "hints": [
+      "toolCall(46)",
+      "trim(4)",
+      "service(1)"
+    ]
+  },
+  {
+    "index": 17,
+    "name": "fa",
+    "file": "017-fa.js",
+    "bytes": 5141,
+    "hints": [
+      "policy(4)",
+      "quota(2)",
+      "update(2)"
+    ]
+  },
+  {
+    "index": 18,
+    "name": "pc",
+    "file": "018-pc.js",
+    "bytes": 31961,
+    "hints": [
+      "trim(13)",
+      "upstream(9)",
+      "toolCall(9)"
+    ]
+  },
+  {
+    "index": 19,
+    "name": "$s",
+    "file": "019-$s.js",
+    "bytes": 12676,
+    "hints": [
+      "trim(20)",
+      "compaction(3)",
+      "update(3)"
+    ]
+  },
+  {
+    "index": 20,
+    "name": "zs",
+    "file": "020-zs.js",
+    "bytes": 4260,
+    "hints": [
+      "quota(1)"
+    ]
+  },
+  {
+    "index": 21,
+    "name": "Wc",
+    "file": "021-Wc.js",
+    "bytes": 6596,
+    "hints": [
+      "update(3)",
+      "trim(2)",
+      "quota(1)"
+    ]
+  },
+  {
+    "index": 22,
+    "name": "Hs",
+    "file": "022-Hs.js",
+    "bytes": 7166,
+    "hints": [
+      "toolCall(4)",
+      "trim(2)",
+      "share(1)"
+    ]
+  },
+  {
+    "index": 23,
+    "name": "ko",
+    "file": "023-ko.js",
+    "bytes": 50884,
+    "hints": [
+      "pool(45)",
+      "probe(38)",
+      "telemetry(11)"
+    ]
+  },
+  {
+    "index": 24,
+    "name": "xo",
+    "file": "024-xo.js",
+    "bytes": 26559,
+    "hints": [
+      "login(12)",
+      "toolCall(4)",
+      "quota(2)"
+    ]
+  },
+  {
+    "index": 25,
+    "name": "Og",
+    "file": "025-Og.js",
+    "bytes": 5078,
+    "hints": [
+      "license(1)",
+      "update(1)",
+      "login(1)"
+    ]
+  },
+  {
+    "index": 26,
+    "name": "Fc",
+    "file": "026-Fc.js",
+    "bytes": 44595,
+    "hints": [
+      "upstream(22)",
+      "worker(12)",
+      "trim(12)"
+    ]
+  },
+  {
+    "index": 27,
+    "name": "_o",
+    "file": "027-_o.js",
+    "bytes": 1164,
+    "hints": [
+      "oauth(4)",
+      "quota(1)",
+      "account(1)"
+    ]
+  },
+  {
+    "index": 28,
+    "name": "jc",
+    "file": "028-jc.js",
+    "bytes": 488,
+    "hints": []
+  },
+  {
+    "index": 29,
+    "name": "oy",
+    "file": "029-oy.js",
+    "bytes": 2251,
+    "hints": []
+  },
+  {
+    "index": 30,
+    "name": "mp",
+    "file": "030-mp.js",
+    "bytes": 2941,
+    "hints": [
+      "oauth(2)",
+      "trim(2)"
+    ]
+  },
+  {
+    "index": 31,
+    "name": "my",
+    "file": "031-my.js",
+    "bytes": 6675,
+    "hints": [
+      "oauth(1)"
+    ]
+  },
+  {
+    "index": 32,
+    "name": "kp",
+    "file": "032-kp.js",
+    "bytes": 7383,
+    "hints": [
+      "quota(7)",
+      "login(5)",
+      "trim(2)"
+    ]
+  },
+  {
+    "index": 33,
+    "name": "Cy",
+    "file": "033-Cy.js",
+    "bytes": 4653,
+    "hints": [
+      "update(1)"
+    ]
+  },
+  {
+    "index": 34,
+    "name": "Py",
+    "file": "034-Py.js",
+    "bytes": 2197,
+    "hints": [
+      "update(1)"
+    ]
+  },
+  {
+    "index": 35,
+    "name": "Vc",
+    "file": "035-Vc.js",
+    "bytes": 12589,
+    "hints": [
+      "toolCall(5)",
+      "trim(3)",
+      "update(1)"
+    ]
+  },
+  {
+    "index": 36,
+    "name": "Yy",
+    "file": "036-Yy.js",
+    "bytes": 3552,
+    "hints": [
+      "upstream(2)",
+      "trim(2)"
+    ]
+  },
+  {
+    "index": 37,
+    "name": "Jy",
+    "file": "037-Jy.js",
+    "bytes": 7573,
+    "hints": [
+      "quota(7)",
+      "account(1)",
+      "upstream(1)"
+    ]
+  },
+  {
+    "index": 38,
+    "name": "nw",
+    "file": "038-nw.js",
+    "bytes": 1119,
+    "hints": [
+      "quota(6)",
+      "license(1)",
+      "catalog(1)"
+    ]
+  },
+  {
+    "index": 39,
+    "name": "iw",
+    "file": "039-iw.js",
+    "bytes": 154,
+    "hints": []
+  },
+  {
+    "index": 40,
+    "name": "Co",
+    "file": "040-Co.js",
+    "bytes": 4512,
+    "hints": [
+      "share(17)",
+      "license(7)",
+      "update(6)"
+    ]
+  },
+  {
+    "index": 41,
+    "name": "pi",
+    "file": "041-pi.js",
+    "bytes": 4388,
+    "hints": [
+      "share(4)"
+    ]
+  },
+  {
+    "index": 42,
+    "name": "$a",
+    "file": "042-$a.js",
+    "bytes": 5949,
+    "hints": [
+      "share(7)"
+    ]
+  },
+  {
+    "index": 43,
+    "name": "Np",
+    "file": "043-Np.js",
+    "bytes": 5118,
+    "hints": [
+      "share(3)",
+      "account(1)",
+      "pool(1)"
+    ]
+  },
+  {
+    "index": 44,
+    "name": "Lp",
+    "file": "044-Lp.js",
+    "bytes": 3201,
+    "hints": [
+      "stats(11)",
+      "worker(7)",
+      "share(2)"
+    ]
+  },
+  {
+    "index": 45,
+    "name": "Up",
+    "file": "045-Up.js",
+    "bytes": 10466,
+    "hints": [
+      "pool(9)",
+      "probe(8)",
+      "telemetry(7)"
+    ]
+  },
+  {
+    "index": 46,
+    "name": "eo",
+    "file": "046-eo.js",
+    "bytes": 12704,
+    "hints": [
+      "license(9)",
+      "share(7)",
+      "upstream(3)"
+    ]
+  },
+  {
+    "index": 47,
+    "name": "rs",
+    "file": "047-rs.js",
+    "bytes": 1734,
+    "hints": [
+      "announcement(8)"
+    ]
+  },
+  {
+    "index": 48,
+    "name": "Xp",
+    "file": "048-Xp.js",
+    "bytes": 43937,
+    "hints": [
+      "license(6)",
+      "policy(2)"
+    ]
+  },
+  {
+    "index": 49,
+    "name": "Xn",
+    "file": "049-Xn.js",
+    "bytes": 6620,
+    "hints": [
+      "update(7)",
+      "policy(2)"
+    ]
+  },
+  {
+    "index": 50,
+    "name": "lh",
+    "file": "050-lh.js",
+    "bytes": 7227,
+    "hints": [
+      "update(34)",
+      "trim(9)",
+      "license(2)"
+    ]
+  },
+  {
+    "index": 51,
+    "name": "_i",
+    "file": "051-_i.js",
+    "bytes": 1771,
+    "hints": [
+      "admin(2)",
+      "license(1)",
+      "update(1)"
+    ]
+  },
+  {
+    "index": 52,
+    "name": "mh",
+    "file": "052-mh.js",
+    "bytes": 5809,
+    "hints": [
+      "share(10)",
+      "quota(6)",
+      "update(6)"
+    ]
+  },
+  {
+    "index": 53,
+    "name": "Ti",
+    "file": "053-Ti.js",
+    "bytes": 7241,
+    "hints": [
+      "compaction(7)",
+      "trim(2)",
+      "toolCall(2)"
+    ]
+  },
+  {
+    "index": 54,
+    "name": "ol",
+    "file": "054-ol.js",
+    "bytes": 216,
+    "hints": [
+      "compaction(3)"
+    ]
+  },
+  {
+    "index": 55,
+    "name": "Tb",
+    "file": "055-Tb.js",
+    "bytes": 1997,
+    "hints": [
+      "policy(1)",
+      "route(1)",
+      "toolCall(1)"
+    ]
+  },
+  {
+    "index": 56,
+    "name": "Cb",
+    "file": "056-Cb.js",
+    "bytes": 413,
+    "hints": []
+  },
+  {
+    "index": 57,
+    "name": "sl",
+    "file": "057-sl.js",
+    "bytes": 10323,
+    "hints": [
+      "trim(15)",
+      "catalog(9)",
+      "route(1)"
+    ]
+  },
+  {
+    "index": 58,
+    "name": "Mo",
+    "file": "058-Mo.js",
+    "bytes": 4298,
+    "hints": [
+      "account(3)",
+      "catalog(1)",
+      "pool(1)"
+    ]
+  },
+  {
+    "index": 59,
+    "name": "_h",
+    "file": "059-_h.js",
+    "bytes": 14911,
+    "hints": [
+      "license(11)",
+      "login(9)",
+      "policy(8)"
+    ]
+  },
+  {
+    "index": 60,
+    "name": "Th",
+    "file": "060-Th.js",
+    "bytes": 4833,
+    "hints": [
+      "update(2)"
+    ]
+  },
+  {
+    "index": 61,
+    "name": "Ch",
+    "file": "061-Ch.js",
+    "bytes": 6209,
+    "hints": [
+      "toolCall(8)",
+      "trim(1)"
+    ]
+  },
+  {
+    "index": 62,
+    "name": "Ih",
+    "file": "062-Ih.js",
+    "bytes": 238,
+    "hints": []
+  },
+  {
+    "index": 63,
+    "name": "Ph",
+    "file": "063-Ph.js",
+    "bytes": 8092,
+    "hints": [
+      "route(3)",
+      "probe(2)"
+    ]
+  },
+  {
+    "index": 64,
+    "name": "Jb",
+    "file": "064-Jb.js",
+    "bytes": 251,
+    "hints": []
+  },
+  {
+    "index": 65,
+    "name": "Vb",
+    "file": "065-Vb.js",
+    "bytes": 162,
+    "hints": [
+      "share(1)"
+    ]
+  },
+  {
+    "index": 66,
+    "name": "Zb",
+    "file": "066-Zb.js",
+    "bytes": 164,
+    "hints": [
+      "share(1)"
+    ]
+  },
+  {
+    "index": 67,
+    "name": "tk",
+    "file": "067-tk.js",
+    "bytes": 161,
+    "hints": [
+      "share(1)"
+    ]
+  },
+  {
+    "index": 68,
+    "name": "ok",
+    "file": "068-ok.js",
+    "bytes": 4364,
+    "hints": [
+      "trim(2)",
+      "share(1)"
+    ]
+  },
+  {
+    "index": 69,
+    "name": "lk",
+    "file": "069-lk.js",
+    "bytes": 2460,
+    "hints": [
+      "share(3)",
+      "upstream(3)",
+      "stats(2)"
+    ]
+  },
+  {
+    "index": 70,
+    "name": "dk",
+    "file": "070-dk.js",
+    "bytes": 10402,
+    "hints": [
+      "pool(23)",
+      "share(10)",
+      "upstream(4)"
+    ]
+  },
+  {
+    "index": 71,
+    "name": "yk",
+    "file": "071-yk.js",
+    "bytes": 96349,
+    "hints": [
+      "share(42)",
+      "oauth(18)",
+      "pool(14)"
+    ]
+  },
+  {
+    "index": 72,
+    "name": "Ik",
+    "file": "072-Ik.js",
+    "bytes": 20908,
+    "hints": [
+      "toolCall(54)",
+      "share(23)",
+      "trim(18)"
+    ]
+  },
+  {
+    "index": 73,
+    "name": "Mk",
+    "file": "073-Mk.js",
+    "bytes": 4557,
+    "hints": [
+      "share(1)",
+      "upstream(1)"
+    ]
+  },
+  {
+    "index": 74,
+    "name": "Nk",
+    "file": "074-Nk.js",
+    "bytes": 22599,
+    "hints": [
+      "toolCall(5)",
+      "service(4)",
+      "upstream(3)"
+    ]
+  },
+  {
+    "index": 75,
+    "name": "Gk",
+    "file": "075-Gk.js",
+    "bytes": 110872,
+    "hints": [
+      "license(80)",
+      "upstream(67)",
+      "share(46)"
+    ]
+  },
+  {
+    "index": 76,
+    "name": "mx",
+    "file": "076-mx.js",
+    "bytes": 1224,
+    "hints": [
+      "share(1)",
+      "upstream(1)",
+      "sqlite(1)"
+    ]
+  },
+  {
+    "index": 77,
+    "name": "fx",
+    "file": "077-fx.js",
+    "bytes": 3261,
+    "hints": [
+      "admin(16)",
+      "trim(4)",
+      "update(2)"
+    ]
+  },
+  {
+    "index": 78,
+    "name": "em",
+    "file": "078-em.js",
+    "bytes": 9949,
+    "hints": [
+      "admin(5)",
+      "login(5)",
+      "trim(3)"
+    ]
+  },
+  {
+    "index": 79,
+    "name": "Px",
+    "file": "079-Px.js",
+    "bytes": 3626,
+    "hints": [
+      "policy(2)",
+      "service(2)",
+      "trim(2)"
+    ]
+  },
+  {
+    "index": 80,
+    "name": "Mx",
+    "file": "080-Mx.js",
+    "bytes": 9336,
+    "hints": [
+      "admin(12)",
+      "share(4)",
+      "service(4)"
+    ]
+  }
+]
