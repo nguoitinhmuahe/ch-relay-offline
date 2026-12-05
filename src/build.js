@@ -29,6 +29,26 @@ const strip = (t) => {
   return out.join("\n");
 };
 
+// Indent a chunk for readability — but never touch a line that sits inside a
+// template literal. The recovered fragments keep a multi-line template's
+// continuation lines flush left (`let t = e.split(\`\n\`)` wrapped across two
+// lines), and prefixing them turns the string's own newline into "\n  ". That
+// silently changes behaviour: this bundle compares and splits config lines, so
+// an extra two spaces made it split on "\n  ", miss the `[desktop]` table that
+// was already in ~/.codex/config.toml and append a second one — which Codex
+// rejects with "duplicate key". Track the backticks per line and skip anything
+// that is inside an open template.
+const ind = (a) => {
+  let inTpl = false;
+  const out = [];
+  for (const l of a) {
+    out.push(inTpl || l.trim() === "" ? l : "  " + l);
+    const ticks = (l.match(/(^|[^\\])`/g) || []).length;
+    if (ticks % 2 === 1) inTpl = !inTpl;
+  }
+  return out;
+};
+
 const preLines = fs.readFileSync(path.join(SRC, "00-prelude.js"), "utf8").split("\n");
 let i = 0;
 while (i < preLines.length && preLines[i].startsWith("//")) i++;
@@ -39,7 +59,6 @@ const parts = [prelude];
 for (const m of map) {
   const lines = strip(fs.readFileSync(path.join(SRC, m.newFile), "utf8")).split("\n");
   while (lines.length && lines[lines.length - 1].trim() === "") lines.pop();
-  const ind = (a) => a.map((l) => (l.trim() === "" ? l : "  " + l));
 
   parts.push(`  var ${m.name} = ee(() => {`);
   const at = m.wrapperCloseAt;
