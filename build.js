@@ -15,17 +15,31 @@ const path = require("path");
 
 const steps = ["build.js", "patch-offline.js", "patch-aliases.js", "patch-dashboard.js", "patch-autosync.js", "patch-catalog.js"];
 const root = __dirname;
+const stepFailures = [];
 for (const s of steps) {
   process.stdout.write(`\n== ${s} ==\n`);
   const r = spawnSync(process.execPath, [path.join(root, "src", s)], {
     cwd: root,
-    stdio: "inherit",
+    encoding: "utf8",
     timeout: 120000,
   });
-  if (r.status !== 0) {
-    console.error(`step failed: ${s} (exit ${r.status})`);
-    process.exit(1);
+  const out = (r.stdout || "") + (r.stderr || "");
+  process.stdout.write(out);
+  // A step that reports MISS kept going with a substitution that never
+  // happened: the bundle still builds and starts, just without the behaviour
+  // that step exists to add (an earlier build shipped exactly that way — the
+  // dashboard reverted to the vendor's licence-key page). Refuse to compile.
+  const miss = out.split("\n").filter((l) => l.includes("MISS"));
+  if (r.status !== 0 || miss.length) stepFailures.push([s, r.status, miss]);
+}
+
+if (stepFailures.length) {
+  console.error("\nrefusing to compile:");
+  for (const [s, code, miss] of stepFailures) {
+    console.error(`  ${s}: exit ${code}${miss.length ? `, ${miss.length} anchor(s) not applied` : ""}`);
+    for (const m of miss) console.error(`     ${m.trim()}`);
   }
+  process.exit(1);
 }
 
 // Final gate: nothing credential-shaped may reach the shipped bundle. The

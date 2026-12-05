@@ -89,8 +89,8 @@ sub(
 // personal build it returns 403 and the UI is unreachable. Open it.
 sub(
   "open dashboard route",
-  '    if (o.startsWith("/tenant/")) {\n      if (pt() || !Ze()) return q(403, "Tenant management is disabled on personal builds.", "personal_license_no_gateway");\n      return tA(n)\n    }',
-  '    if (o.startsWith("/tenant/")) return tA(n)'
+  '  if (o.startsWith("/tenant/")) {\n    if (pt() || !Ze()) return q(403, "Tenant management is disabled on personal builds.", "personal_license_no_gateway");\n    return tA(n)\n  }',
+  '  if (o.startsWith("/tenant/")) return tA(n)'
 );
 
 // The share port serves the license-activation page at "/". With the licence
@@ -98,8 +98,8 @@ sub(
 // opening the printed URL lands somewhere useful.
 sub(
   "share root -> dashboard",
-  '          "/": () => new Response(ex, {\n            headers: {\n              "content-type": "text/html; charset=utf-8"\n            }\n          }),',
-  '          "/": () => new Response(Rk, {\n            headers: {\n              "content-type": "text/html; charset=utf-8",\n              "cache-control": "no-store"\n            }\n          }),'
+  '        "/": () => new Response(ex, {\n          headers: {\n            "content-type": "text/html; charset=utf-8"\n          }\n        }),',
+  '        "/": () => new Response(Rk, {\n          headers: {\n            "content-type": "text/html; charset=utf-8",\n            "cache-control": "no-store"\n          }\n        }),'
 );
 
 // Open the dashboard in the default browser once `start` has finished booting.

@@ -28,26 +28,26 @@ const sub = (label, from, to) => {
 // --- 1. tenant auth: no key required ---
 sub(
   "auth without key",
-  `  async function eA(e) {
-    let t = Do(e.headers) ?? bs.get(e) ?? null;
-    if (!t?.startsWith("lk_")) return {
-      ok: !1,
-      response: q(401, "License key required.", "invalid_token")
-    };`,
-  `  async function eA(e) {
-    // offline build: no licence keys. Identify the local operator and return it,
-    // so the dashboard reads statistics without asking for one.
-    if (!process.env.CH_DASHBOARD_KEY) return {
-      ok: !0,
-      user: { email: "local@ch-relay", label: "Local", licenseKey: null, enabled: !0, tenant: null },
-      role: "admin",
-      expiresAt: null
-    };
-    let t = Do(e.headers) ?? bs.get(e) ?? null;
-    if (!t?.startsWith("lk_")) return {
-      ok: !1,
-      response: q(401, "License key required.", "invalid_token")
-    };`
+  `async function eA(e) {
+  let t = Do(e.headers) ?? bs.get(e) ?? null;
+  if (!t?.startsWith("lk_")) return {
+    ok: !1,
+    response: q(401, "License key required.", "invalid_token")
+  };`,
+  `async function eA(e) {
+  // offline build: no licence keys. Identify the local operator and return it,
+  // so the dashboard reads statistics without asking for one.
+  if (!process.env.CH_DASHBOARD_KEY) return {
+    ok: !0,
+    user: { email: "local@ch-relay", label: "Local", licenseKey: null, enabled: !0, tenant: null },
+    role: "admin",
+    expiresAt: null
+  };
+  let t = Do(e.headers) ?? bs.get(e) ?? null;
+  if (!t?.startsWith("lk_")) return {
+    ok: !1,
+    response: q(401, "License key required.", "invalid_token")
+  };`
 );
 
 // --- 2. hide the key UI ---
@@ -66,16 +66,16 @@ sub(
 // the page refuses to go further while `clearBtn` is touched before assignment
 sub(
   "load without key",
-  `  function load(){
-  K=extractKey(kInp.value||K);
-  if(!K)return;
-  kInp.value=K;
-  clearBtn.style.display='inline-block';
-  if($('copyTopKey'))$('copyTopKey').style.display='inline-block';`,
-  `  function load(){
-  K=extractKey(kInp.value||K);
-  if(!K){K='local';}
-  kInp.value=K;`
+  `function load(){
+K=extractKey(kInp.value||K);
+if(!K)return;
+kInp.value=K;
+clearBtn.style.display='inline-block';
+if($('copyTopKey'))$('copyTopKey').style.display='inline-block';`,
+  `function load(){
+K=extractKey(kInp.value||K);
+if(!K){K='local';}
+kInp.value=K;`
 );
 
 sub("auto load", `if(K){load();schedule()}`, `load();schedule()`);

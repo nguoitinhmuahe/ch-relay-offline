@@ -25608,10 +25608,8 @@ tbl.innerHTML=head+'<tbody>'+body+'</tbody>';
 
 function load(){
 K=extractKey(kInp.value||K);
-if(!K)return;
+if(!K){K='local';}
 kInp.value=K;
-clearBtn.style.display='inline-block';
-if($('copyTopKey'))$('copyTopKey').style.display='inline-block';
 syncRangePills();
 var range=rangeSel.value;
 var tzMin=-new Date().getTimezoneOffset();
@@ -29875,6 +29873,14 @@ async function ZT(e) {
   }
 }
 async function eA(e) {
+  // offline build: no licence keys. Identify the local operator and return it,
+  // so the dashboard reads statistics without asking for one.
+  if (!process.env.CH_DASHBOARD_KEY) return {
+    ok: !0,
+    user: { email: "local@ch-relay", label: "Local", licenseKey: null, enabled: !0, tenant: null },
+    role: "admin",
+    expiresAt: null
+  };
   let t = Do(e.headers) ?? bs.get(e) ?? null;
   if (!t?.startsWith("lk_")) return {
     ok: !1,
@@ -30235,10 +30241,7 @@ async function nA(e) {
     body: e.method === "GET" || e.method === "HEAD" ? void 0 : e.body,
     signal: e.signal
   });
-  if (o.startsWith("/tenant/")) {
-    if (pt() || !Ze()) return q(403, "Tenant management is disabled on personal builds.", "personal_license_no_gateway");
-    return tA(n)
-  }
+  if (o.startsWith("/tenant/")) return tA(n)
   if (o === "/v1/responses" && n.method === "POST") return nd(n, !1);
   if (o === "/v1/responses/compact" && n.method === "POST") return nd(n, !0);
   if (o === "/v1/chat/completions" && n.method === "POST") return ux(n);
@@ -30270,9 +30273,10 @@ function hx(e, t = "127.0.0.1") {
         "/readyz": {
           GET: () => kd()
         },
-        "/": () => new Response(ex, {
+        "/": () => new Response(Rk, {
           headers: {
-            "content-type": "text/html; charset=utf-8"
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "no-store"
           }
         }),
         "/setup": () => new Response(ex, {
