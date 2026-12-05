@@ -35,19 +35,35 @@ sub(
     response: q(401, "License key required.", "invalid_token")
   };`,
   `async function eA(e) {
-  // offline build: no licence keys. Identify the local operator and return it,
-  // so the dashboard reads statistics without asking for one.
-  if (!process.env.CH_DASHBOARD_KEY) return {
-    ok: !0,
-    user: { email: "local@ch-relay", label: "Local", licenseKey: null, enabled: !0, tenant: null },
-    role: "admin",
-    expiresAt: null
-  };
+  // offline build: no licence keys. Report the local operator, identified by the
+  // account this relay actually serves with, so the dashboard's per-key view —
+  // usage rows are written as account_id = "share:<email>" — matches them.
+  if (!process.env.CH_DASHBOARD_KEY) {
+    let a = null;
+    try { a = Ie("chatgpt")[0] ?? Ie("antigravity")[0] ?? null } catch {}
+    let b = a?.email ?? "local@ch-relay";
+    return {
+      ok: !0,
+      user: { email: b, label: "Local", licenseKey: "local", enabled: !0, tenant: "local" },
+      role: "admin",
+      expiresAt: null
+    };
+  }
   let t = Do(e.headers) ?? bs.get(e) ?? null;
   if (!t?.startsWith("lk_")) return {
     ok: !1,
     response: q(401, "License key required.", "invalid_token")
   };`
+);
+
+// The pool-account list only includes accounts whose meta.tenant is set, which
+// no locally imported account has — the dashboard showed "0 account" while the
+// relay was serving. The offline operator owns no tenant rows, so its "local"
+// tag means "every account on this machine".
+sub(
+  "local operator sees the pool",
+  '    if (e.tenantTag)\n      for (let W of Ie("chatgpt")) {\n        let L = W.meta ?? {};\n        if (L.tenant !== e.tenantTag) continue;',
+  '    if (e.tenantTag)\n      for (let W of Ie("chatgpt")) {\n        let L = W.meta ?? {};\n        if (e.tenantTag !== "local" && L.tenant !== e.tenantTag) continue;'
 );
 
 // --- 2. hide the key UI ---
