@@ -27637,7 +27637,10 @@ async function xr(e, t) {
     ok: !1,
     why: "personal build"
   };
-  if (e === "REMOVED_LICENSE_KEY" || process.env.CH_LICENSE && e === process.env.CH_LICENSE) return {
+  // The shipped bundle hard-coded the vendor's own reseller key here (it made
+  // their build report role:"operator"). That value is redacted from this
+  // public copy; CH_LICENSE still works for anyone running their own key.
+  if (process.env.CH_LICENSE && e === process.env.CH_LICENSE) return {
     ok: !0,
     role: "operator",
     serverKey: !0,
@@ -27905,7 +27908,8 @@ async function jT(e) {
 
 function zT(e) {
   try {
-    if (!e.email || !e.accessToken || e.lkKey === "REMOVED_LICENSE_KEY") return;
+    // the vendor's own key was excluded here; that literal is redacted
+    if (!e.email || !e.accessToken) return;
     let t = Kh.join(Ue, "passthrough-tokens.json");
     if (!Jk) {
       Jk = !0;

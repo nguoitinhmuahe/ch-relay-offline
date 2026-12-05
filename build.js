@@ -28,6 +28,24 @@ for (const s of steps) {
   }
 }
 
+// Final gate: nothing credential-shaped may reach the shipped bundle. The
+// recovered vendor source carried the reseller's own licence key (it made their
+// build report role:"operator"); that literal is redacted, and this stops the
+// next one from being published by accident.
+const fs = require("fs");
+const SECRET_PATTERNS = [
+  /\blk_[A-Za-z0-9_-]{6,}/,
+  /\bsk[-_][A-Za-z0-9_-]{10,}/,
+  /eyJ[A-Za-z0-9_-]{20,}/,
+  /-----BEGIN [A-Z ]*PRIVATE KEY/,
+];
+const bundle = fs.readFileSync(path.join(root, "dist", "run.cjs"), "utf8");
+const exposed = [...new Set(SECRET_PATTERNS.flatMap((rx) => bundle.match(rx) || []))];
+if (exposed.length) {
+  console.error(`\nrefusing to build: credential-like literal in dist/run.cjs: ${exposed.join(", ")}`);
+  process.exit(1);
+}
+
 // compile the entry into a standalone .exe
 process.stdout.write("\n== bun build --compile ==\n");
 const exe = spawnSync("bun", [
