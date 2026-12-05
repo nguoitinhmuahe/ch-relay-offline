@@ -102,6 +102,15 @@ sub(
   '        "/": () => new Response(Rk, {\n          headers: {\n            "content-type": "text/html; charset=utf-8",\n            "cache-control": "no-store"\n          }\n        }),'
 );
 
+// "/setup" is the same activation page under the share-user link. Nothing in an
+// offline build activates anything, and leaving it reachable means a page that
+// asks for an lk_ key still exists in a key-free build.
+sub(
+  "share setup -> dashboard",
+  '        "/setup": () => new Response(ex, {\n          headers: {\n            "content-type": "text/html; charset=utf-8"\n          }\n        }),',
+  '        "/setup": () => new Response(Rk, {\n          headers: {\n            "content-type": "text/html; charset=utf-8",\n            "cache-control": "no-store"\n          }\n        }),'
+);
+
 // Open the dashboard in the default browser once `start` has finished booting.
 // The original only prints the URL and leaves the user to click it.
 sub(

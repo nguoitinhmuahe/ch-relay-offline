@@ -25050,7 +25050,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <div class="control-bar">
   <div class="key-input-wrap" style="display:none">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-    <input id="k" type="text" placeholder="D\xE1n m\xE3 key lk_\u2026 ho\u1EB7c URL https://\u2026/k/lk_\u2026 c\u1EE7a b\u1EA1n v\xE0o \u0111\xE2y" autocomplete="off" spellcheck="false">
+    <input id="k" type="text" autocomplete="off" spellcheck="false">
   </div>
   <div class="range-pills" id="rangePills">
     <button type="button" class="range-pill" data-r="1h">1 gi\u1EDD</button>
@@ -25873,7 +25873,7 @@ Promise.all([
   $('main').style.display='block';
   $('empty').style.display=has?'none':'block';
 }).catch(function(e){
-  var msg=(e&&e.error&&e.error.message)?e.error.message:(typeof e==='object'?'Kh\xF4ng th\u1EC3 x\xE1c th\u1EF1c Key (vui l\xF2ng ki\u1EC3m tra l\u1EA1i m\xE3 lk_\u2026)':String(e));
+  var msg=(e&&e.error&&e.error.message)?e.error.message:(typeof e==='object'?'Không tải được số liệu — thử tải lại trang':String(e));
   errBox.textContent=msg;
   errBox.style.display='block';
   $('main').style.display='none';
@@ -30296,9 +30296,10 @@ function hx(e, t = "127.0.0.1") {
             "cache-control": "no-store"
           }
         }),
-        "/setup": () => new Response(ex, {
+        "/setup": () => new Response(Rk, {
           headers: {
-            "content-type": "text/html; charset=utf-8"
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "no-store"
           }
         }),
         "/setup/check": {

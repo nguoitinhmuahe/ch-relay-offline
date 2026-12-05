@@ -30273,9 +30273,10 @@ function hx(e, t = "127.0.0.1") {
             "cache-control": "no-store"
           }
         }),
-        "/setup": () => new Response(ex, {
+        "/setup": () => new Response(Rk, {
           headers: {
-            "content-type": "text/html; charset=utf-8"
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "no-store"
           }
         }),
         "/setup/check": {

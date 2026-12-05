@@ -80,6 +80,27 @@ kInp.value=K;`
 
 sub("auto load", `if(K){load();schedule()}`, `load();schedule()`);
 
+// The key box is hidden, but its wording still ships: the input's placeholder and
+// the message printed when the stats call fails. Neither belongs in a build that
+// never takes a key. Regexes because the HTML carries the vendor's \xNN escapes,
+// which are easy to miscount in a literal; the MISS guard in build.js catches a
+// drift either way.
+const swap = (label, rx, to) => {
+  const before = src;
+  src = src.replace(rx, to);
+  note(label, src !== before, src === before ? 0 : 1);
+};
+swap(
+  "drop key placeholder",
+  /<input id="k" type="text" placeholder="[^"]*"[^>]*>/,
+  '<input id="k" type="text" autocomplete="off" spellcheck="false">'
+);
+swap(
+  "drop key error wording",
+  /'Kh[^']*Key[^']*lk_[^']*'/,
+  "'Không tải được số liệu — thử tải lại trang'"
+);
+
 fs.writeFileSync("dist/ch-relay.dashboard.cjs", src, "utf8");
 
 try {
