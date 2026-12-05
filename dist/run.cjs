@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ch-relay 1.2.28 - offline build: no licence, no vendor calls
+// ch-relay 1.2.28 - offline build: no licence, no vendor calls, installs into Codex on start
 
 (function(exports, require, module, __filename, __dirname) {
   var Fx = Object.create;
@@ -21687,7 +21687,7 @@
   });
   var Rb;
   var Cb = ee(() => {
-    Rb = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/house-rules-6094jsex.md.cjs")
+    Rb = "# ch-relay\n\nThis Codex is routed through the local ch-relay proxy\n(http://127.0.0.1:11500/v1) to the ChatGPT accounts on this machine.\nRemove this block with `ch-relay unsync`.\n"
   });
 
   function oo() {
@@ -23370,19 +23370,19 @@
   });
   var Xb;
   var Vb = ee(() => {
-    Xb = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/share-install-n3xw65bq.ps1.cjs")
+    Xb = "# share install stub\n"
   });
   var ek;
   var Zb = ee(() => {
-    ek = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/share-uninstall-e627c9f9.ps1.cjs")
+    ek = "# share uninstall stub\n"
   });
   var nk;
   var tk = ee(() => {
-    nk = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/share-install-5089j8p7.sh.cjs")
+    nk = "#!/bin/sh\n# share install stub\n"
   });
   var sk;
   var ok = ee(() => {
-    sk = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/share-uninstall-2kx8tghv.sh.cjs")
+    sk = "#!/bin/sh\n# share uninstall stub\n"
   });
 
   function rk(e) {
@@ -30489,7 +30489,7 @@
   });
   var gx;
   var fx = ee(() => {
-    gx = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/customer-guide-s3zrbxjy.html.cjs")
+    gx = "<!doctype html><title>ch-relay</title>\n"
   });
   async function rA(e, t, n, o = "admin") {
     if (e = e.trim(), !sA.test(e)) throw Error("username must be 3-32 chars of [a-z 0-9 . _ -]");
@@ -30859,7 +30859,39 @@
     let t = sn.indexOf(`--${e}`);
     return t >= 0 ? sn[t + 1] : void 0
   };
-  async function kA() {
+    // ---- seeded by patch-autosync.js (offline build) ----
+  async function autoCodexInstall(port) {
+    if (process.env.CH_NO_CODEX_SYNC === "1") return;
+    try {
+      Me.mkdirSync(require("path").dirname(Qt), { recursive: !0 });
+      let cur = Me.existsSync(Qt) ? Me.readFileSync(Qt, "utf8") : "";
+      let managed = cur.includes(so) || cur.includes(Eb) || /openai_base_url\s*=\s*"http:\/\/127\.0\.0\.1:\d+\/v1"/.test(cur);
+      if (managed) {
+        await io(!1);
+        return;
+      }
+      let r = await Ou(port),
+        list = Ie("chatgpt").filter((a) => a.enabled).length;
+      console.log(`[ch-relay] codex: installed ${r.configPath} (${r.models} models, base http://127.0.0.1:${port}/v1)` +
+        (list ? "" : " — no enabled chatgpt account yet"));
+    } catch (e) {
+      console.error("[ch-relay] codex install failed:", e instanceof Error ? e.message : e);
+    }
+  }
+
+  async function autoImportAccounts() {
+    if (process.env.CH_NO_AUTO_IMPORT === "1") return;
+    try {
+      if (Ie("chatgpt").length || Ie("antigravity").length) return;
+      if (!Me.existsSync(require("path").join(_s, "auth.json"))) return;
+      await Promise.resolve().then(() => _h());
+      let r = await Lu();
+      if (r.chatgpt || r.antigravity) console.log(`[ch-relay] imported ${r.chatgpt} chatgpt / ${r.antigravity} antigravity account(s) from the local Codex login`);
+    } catch (e) {
+      console.error("[ch-relay] account import failed:", e instanceof Error ? e.message : e);
+    }
+  }
+async function kA() {
     if (im === "version" || im === "--version") {
       await Promise.resolve();
       console.log(st);
@@ -30998,7 +31030,7 @@
         }(await Promise.resolve().then(() => (Up(), Aw))).warmStats();
         try {
           await Promise.resolve().then(() => Mo());
-          await io(Boolean(s)), setInterval(() => {
+          await autoImportAccounts(), await autoCodexInstall(n > 0 ? n : o > 0 ? o : ln > 0 ? ln : co || 11500), setInterval(() => {
             io().catch(() => {})
           }, 5000).unref()
         } catch (h) {

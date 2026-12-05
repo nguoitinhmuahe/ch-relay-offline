@@ -31,26 +31,33 @@ const replaceLine = (label, marker, replacement) => {
   note(label, true, 1);
 };
 
-// --- 1. assets -> stubs ---
+// --- 1. compiled-in assets -> inline string literals ---
+// The vendor bundle read these files at load time; Bun inlines them as their
+// text. This recovery has no such files, so each `require(...)` becomes the text
+// itself. (An earlier pass pointed them at stub files under dist/assets, and the
+// absolute path that produced got compiled into the exe: it then refused to
+// start on any other machine with
+//   Cannot find module 'D:/.../dist/assets/share-install-...ps1.cjs' .
+// A literal has no path to break.)
+const HOUSE_RULES = [
+  "# ch-relay",
+  "",
+  "This Codex is routed through the local ch-relay proxy",
+  "(http://127.0.0.1:11500/v1) to the ChatGPT accounts on this machine.",
+  "Remove this block with `ch-relay unsync`.",
+  "",
+].join("\n");
+
 const ASSETS = [
-  ["B:/~BUN/root/house-rules-6094jsex.md", "EMPTY\n"],
+  ["B:/~BUN/root/house-rules-6094jsex.md", HOUSE_RULES],
   ["B:/~BUN/root/share-install-n3xw65bq.ps1", "# share install stub\n"],
   ["B:/~BUN/root/share-uninstall-e627c9f9.ps1", "# share uninstall stub\n"],
   ["B:/~BUN/root/share-install-5089j8p7.sh", "#!/bin/sh\n# share install stub\n"],
   ["B:/~BUN/root/share-uninstall-2kx8tghv.sh", "#!/bin/sh\n# share uninstall stub\n"],
   ["B:/~BUN/root/customer-guide-s3zrbxjy.html", "<!doctype html><title>ch-relay</title>\n"],
 ];
-fs.mkdirSync("dist/assets", { recursive: true });
 for (const [ref, body] of ASSETS) {
-  // Bun runs require()d files as JavaScript whatever the extension, so emit the
-  // stub as a CommonJS module exporting the payload as a string.
-  const out = path.join("dist/assets", path.basename(ref) + ".cjs");
-  fs.writeFileSync(out, "module.exports = " + JSON.stringify(body) + ";\n", "utf8");
-  sub(
-    "asset " + path.basename(ref),
-    'require("' + ref + '")',
-    "require(" + JSON.stringify(path.resolve(out).replace(/\\/g, "/")) + ")"
-  );
+  sub("asset " + path.basename(ref), 'require("' + ref + '")', JSON.stringify(body));
 }
 
 // --- 2. GUI route -> static handler ---

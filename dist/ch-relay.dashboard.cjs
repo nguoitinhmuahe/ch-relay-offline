@@ -21685,7 +21685,7 @@
   });
   var Rb;
   var Cb = ee(() => {
-    Rb = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/house-rules-6094jsex.md.cjs")
+    Rb = "# ch-relay\n\nThis Codex is routed through the local ch-relay proxy\n(http://127.0.0.1:11500/v1) to the ChatGPT accounts on this machine.\nRemove this block with `ch-relay unsync`.\n"
   });
 
   function oo() {
@@ -23368,19 +23368,19 @@
   });
   var Xb;
   var Vb = ee(() => {
-    Xb = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/share-install-n3xw65bq.ps1.cjs")
+    Xb = "# share install stub\n"
   });
   var ek;
   var Zb = ee(() => {
-    ek = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/share-uninstall-e627c9f9.ps1.cjs")
+    ek = "# share uninstall stub\n"
   });
   var nk;
   var tk = ee(() => {
-    nk = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/share-install-5089j8p7.sh.cjs")
+    nk = "#!/bin/sh\n# share install stub\n"
   });
   var sk;
   var ok = ee(() => {
-    sk = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/share-uninstall-2kx8tghv.sh.cjs")
+    sk = "#!/bin/sh\n# share uninstall stub\n"
   });
 
   function rk(e) {
@@ -30487,7 +30487,7 @@
   });
   var gx;
   var fx = ee(() => {
-    gx = require("D:/Desktop/bypass GPT/ch-relay-offline/dist/assets/customer-guide-s3zrbxjy.html.cjs")
+    gx = "<!doctype html><title>ch-relay</title>\n"
   });
   async function rA(e, t, n, o = "admin") {
     if (e = e.trim(), !sA.test(e)) throw Error("username must be 3-32 chars of [a-z 0-9 . _ -]");

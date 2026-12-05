@@ -17,7 +17,17 @@ Lần đầu Windows có thể hiện SmartScreen → **More info** → **Run an
 
 ## Gắn vào Codex
 
-Base URL:
+Tự động. Lần đầu chạy exe, tool tự làm:
+
+- import login Codex sẵn có trên máy (`~/.codex/auth.json`) vào pool;
+- ghi `~/.codex/config.toml`: `openai_base_url = "http://127.0.0.1:11500/v1"` + `model_catalog_json`;
+- ghi catalog model và block `AGENTS.md` trong `~/.codex`.
+
+Mở lại Codex / ChatGPT app là chạy qua relay. Gỡ bằng `ch-relay unsync`.
+
+Muốn tắt: `CH_NO_CODEX_SYNC=1` (không tự ghi config), `CH_NO_AUTO_IMPORT=1` (không tự import login).
+
+Base URL (nếu muốn dán tay):
 
 ```
 http://127.0.0.1:11500/v1

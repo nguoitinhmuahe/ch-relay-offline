@@ -13,7 +13,7 @@
 const { spawnSync } = require("child_process");
 const path = require("path");
 
-const steps = ["build.js", "patch-offline.js", "patch-aliases.js", "patch-dashboard.js"];
+const steps = ["build.js", "patch-offline.js", "patch-aliases.js", "patch-dashboard.js", "patch-autosync.js"];
 const root = __dirname;
 for (const s of steps) {
   process.stdout.write(`\n== ${s} ==\n`);
